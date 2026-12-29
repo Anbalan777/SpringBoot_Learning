@@ -1,5 +1,6 @@
 package com.Project_for_learning.Book_Management;
 
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -11,8 +12,7 @@ import org.springframework.web.bind.annotation.*;
 public class controller {
         @Autowired
         service serv;
-        @Autowired
-        repository repo;
+
     @GetMapping("/getbook{id}")
     ResponseEntity<BookDTO> getbook(@PathVariable int  id)
     {
@@ -20,19 +20,19 @@ public class controller {
 
     }
     @PostMapping("/addbook")
-    public BookDTO addBook(@RequestBody BookDTO book) {
+    public BookDTO addBook(@RequestBody @NonNull BookDTO book) {
 
         System.out.println("Author: " + book.getAuther());
         System.out.println("Book: " + book.getBook_name());
         System.out.println("Pages: " + book.getPages());
         System.out.println("Year: " + book.getYear());
 
-        return repo.save(book);
+        return serv.addbook(book);
     }
-    @DeleteMapping("/del{id}")
-    void del(@PathVariable  int id)
-    {
-        repo.deleteById(id);
-    }
+//    @DeleteMapping("/del{id}")
+//    void del(@PathVariable  int id)
+//    {
+//        repo.deleteById(id);
+//    }
 
 }

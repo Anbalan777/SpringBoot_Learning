@@ -5,8 +5,11 @@ import jdk.jfr.Threshold;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.interceptor.TransactionInterceptor;
+
+import javax.management.relation.RoleUnresolved;
+
 @Service
-@Transactional
+
 public class service {
     @Autowired
     repository repo;
@@ -14,9 +17,11 @@ public class service {
     {
         return repo.getReferenceById(id);
     }
-    void addbook(BookDTO book)
+    @Transactional
+    BookDTO addbook(BookDTO book)
     {
-        repo.save(book);
+
+        return repo.save(book);
     }
     void removebook(int id)
     {
