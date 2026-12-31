@@ -1,5 +1,6 @@
 package com.Project_for_learning.Book_Management;
 
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +25,7 @@ public class controller {
     }
 
     @PostMapping("/addbook")
+    @Transactional
     public BookDTO addBook(@RequestBody BookDTO book) {
         System.out.println("Before transaction");
         firstProgramaticapproach.update_use();

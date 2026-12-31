@@ -28,8 +28,8 @@ public class appconfig {
         return new JpaTransactionManager(emf);
     }
 
-    @Bean
-    public TransactionTemplate transactionTemplate(PlatformTransactionManager transactionManager) {
-        return new TransactionTemplate(transactionManager);
-    }
+//    @Bean
+//    public TransactionTemplate transactionTemplate(PlatformTransactionManager transactionManager) {
+//        return new TransactionTemplate(transactionManager);
+//    }
 }
