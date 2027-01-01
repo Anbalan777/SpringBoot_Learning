@@ -22,6 +22,7 @@ public class controller {
 
 
     @GetMapping("/getbook/{id}")
+//    @Transactional
     public ResponseEntity<BookDTO> getbook(@PathVariable int id)  {
         System.out.println("Before the execution");
         BookDTO b=serv.getbook(id);
@@ -49,6 +50,7 @@ public class controller {
         serv.removebook(id);
     }
     @GetMapping("/hello")
+
     String data()
     {
         return "hello";

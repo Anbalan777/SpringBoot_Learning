@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class service {
     @Autowired
     repository repo;
-    @Transactional
+    @Transactional(propagation = Propagation.SUPPORTS)
     BookDTO getbook(int id) {
 
         try {
