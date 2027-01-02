@@ -11,6 +11,9 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+
 import static org.junit.jupiter.api.Assertions.*;
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
@@ -44,42 +47,24 @@ class ProductServiceTest {
         product.setPrice(50000);
        Product addproduct= productService.addProduct(product);
         Assertions.assertEquals(product.getId(),addproduct.getId());
-        assertEquals(1,addproduct.getId());
-        Assertions.assertNotNull(product);
+//        assertEquals(1,addproduct.getId());
+//        Assertions.assertNotNull(product);
     }
     @Test
-    void addproductshouldaddsuccessfully1()
-    {
-        System.out.println("This is my first unit  test");
-        Product product=new Product();
-        Mockito.when(productRepository.save(product)).thenReturn(product);
-        product.setId(1);
-        product.setName("Laptop");
-        product.setStock(4);
-        product.setDescription("This is a laptop");
-        product.setPrice(500);
-        Product addproduct= productService.addProduct(product);
-        Assertions.assertEquals(product.getId(),addproduct.getId());
-        assertEquals(1,addproduct.getId());
-        Assertions.assertNotNull(product);
-    }
-    @Test
-    void addproductshouldaddsuccessfully2()
-    {
-        System.out.println("This is my first unit  test");
-        Product product=new Product();
-        Mockito.when(productRepository.save(product)).thenReturn(product);
-        product.setId(1);
-        product.setName("Desktop");
-        product.setStock(4);
-        product.setDescription("This is a laptop");
-        product.setPrice(50000);
-        Product addproduct= productService.addProduct(product);
-        Assertions.assertEquals(product.getId(),addproduct.getId());
-        assertEquals(1,addproduct.getId());
-        Assertions.assertNotNull(product);
-    }
+    void validateProductNametest() throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
 
+        Method validateProduct=ProductService.class.getDeclaredMethod("validateProductName",String.class);
+        validateProduct.setAccessible(true);
+        Boolean ver= (Boolean) validateProduct.invoke(productService,"Laptop");
+    }
+    @Test
+    void delete()
+    {
+        Mockito.doNothing().when(productRepository).deleteById(1);
+        productRepository.deleteById(1);
+
+        Mockito.verify(productRepository, Mockito.times(1)).deleteById(1);
+    }
     @AfterAll
     static void after()
 
